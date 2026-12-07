@@ -1,0 +1,91 @@
+# Builds the app and runs its checks on every push to main and every pull
+# request: unit tests, lint, the debug APK and the minified release build.
+# A second job checks that the Markdown format still matches the desktop
+# Hamster of HamsterProjekt/hamster.
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare repo
+        uses: actions/checkout@v7
+      - name: Set up the JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Gradle
+        # also checks that gradle-wrapper.jar is a genuine Gradle release
+        uses: gradle/actions/setup-gradle@v6
+      - name: Install the Android SDK packages
+        # the runner has the SDK, but not always the platform Compose needs
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest
+      - name: Lint
+        run: ./gradlew lintDebug
+      - name: Build the APKs
+        # the release build runs R8, which fails on missing keep rules
+        run: ./gradlew assembleDebug assembleRelease
+      - name: Upload the debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: hamster-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+      - name: Upload the test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: ignore
+
+  format-parity:
+    # Generates the golden data again from the desktop code of today. If it
+    # differs from app/src/test/resources/golden.json, the desktop format has
+    # changed: run tools/generate_golden.py, check FormatParityTest, commit.
+    name: Format matches the desktop
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare repo
+        uses: actions/checkout@v7
+        with:
+          path: hamster-android
+      - name: Get the desktop Hamster
+        uses: actions/checkout@v7
+        with:
+          repository: HamsterProjekt/hamster
+          path: hamster
+      - name: Install PyGObject
+        # the hamster package imports gi; the format code itself needs nothing else
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-gtk-3.0
+      - name: Generate the golden data
+        # the system Python, which has python3-gi
+        run: /usr/bin/python3 hamster-android/tools/generate_golden.py hamster/src
+      - name: Compare with the committed data
+        working-directory: hamster-android
+        run: |
+          if ! git diff --exit-code app/src/test/resources/golden.json; then
+            echo "::error::The desktop format changed: run tools/generate_golden.py, check FormatParityTest and commit golden.json"
+            exit 1
+          fi

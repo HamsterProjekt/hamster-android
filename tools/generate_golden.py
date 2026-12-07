@@ -181,7 +181,7 @@ def main():
         # relative times are read from the clock (parse_fact does not pass ref on): not comparable
         relative = " -15" in line or line.startswith("-")
         item = None if relative else fact_json(markdown.parse_item(["- " + line], DAY))
-        parsed.append({"input": line, "fact": fact_json(fact), "item": item, "checkItem": not relative, "checkFact": not relative})
+        parsed.append({"input": line, "fact": None if relative else fact_json(fact), "item": item, "checkItem": not relative, "checkFact": not relative})
 
     formatted = []
     for fact in FACTS:

@@ -47,9 +47,10 @@ class FormatParityTest {
     fun parsesFactsLikeTheDesktop() {
         for (case in golden.getValue("parsed").jsonArray.map { it.jsonObject }) {
             val input = case.str("input")
-            val expected = factOf(case.getValue("fact"))!!
-            val actual = Fact.parse(input, calendar, day, ref)
-            if (case.getValue("checkFact").jsonPrimitive.boolean) assertEquals("Fact.parse('$input')", expected, actual)
+            // relative times are read from the clock on the desktop: no value to compare
+            if (case.getValue("checkFact").jsonPrimitive.boolean) {
+                assertEquals("Fact.parse('$input')", factOf(case.getValue("fact")), Fact.parse(input, calendar, day, ref))
+            }
             if (case.getValue("checkItem").jsonPrimitive.boolean) {
                 assertEquals("parse_item('$input')", factOf(case.getValue("item")), MonthFile.parseItem(listOf("- $input"), day, calendar))
             }
