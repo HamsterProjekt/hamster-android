@@ -1,5 +1,13 @@
 # Hamster for Android
 
+[![Build](https://github.com/HamsterProjekt/hamster-android/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/HamsterProjekt/hamster-android/actions/workflows/build.yml?query=branch%3Amain)
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=HamsterProjekt_hamster-android&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=HamsterProjekt_hamster-android)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=HamsterProjekt_hamster-android&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=HamsterProjekt_hamster-android)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=HamsterProjekt_hamster-android&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=HamsterProjekt_hamster-android)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=HamsterProjekt_hamster-android&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=HamsterProjekt_hamster-android)
+[![CodeQL](https://github.com/HamsterProjekt/hamster-android/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/HamsterProjekt/hamster-android/actions/workflows/github-code-scanning/codeql)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/HamsterProjekt/hamster-android/badge)](https://scorecard.dev/viewer/?uri=github.com/HamsterProjekt/hamster-android)
+
 An Android companion to [HamsterProjekt](https://github.com/HamsterProjekt)'s
 Hamster time tracker. It reads and writes the same Markdown files as the
 desktop service's Markdown backend, so the phone and the desktop share one
@@ -18,6 +26,13 @@ It is part of HamsterProjekt, and is not an official Project Hamster release.
 - The Hamster day start (5:30 by default), as on the desktop.
 
 Reports and charts are not in this version.
+
+## Screenshots
+
+With sample data. Today's activities, with the one running at the top, and
+the settings, where the storage is chosen:
+
+<img src="docs/screenshots/today.png" alt="Today: the running activity with a Stop button, the entry field, and today's activities with their times, tags and a continue button" width="300"> <img src="docs/screenshots/settings.png" alt="Settings: the storage (this device, a folder, Google Drive, OneDrive, Dropbox) and the day start" width="300">
 
 ## Where the data is
 
@@ -71,6 +86,46 @@ format changes:
 
     python3 tools/generate_golden.py ../hamster/src
     ./gradlew testDebugUnitTest
+
+## Security
+
+Please report vulnerabilities privately, as [SECURITY.md](SECURITY.md) says,
+not in public issues.
+
+These checks run on every pull request and on `main`; the badges at the
+top show their current state.
+
+| Check | What it looks at | Results |
+|---|---|---|
+| [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=HamsterProjekt_hamster-android) | bugs, vulnerabilities, security hotspots, coverage, duplication | public |
+| CodeQL, GitHub code scanning (extended queries) | Kotlin, Python, GitHub Actions workflows | [code scanning](https://github.com/HamsterProjekt/hamster-android/security/code-scanning) (maintainers) |
+| [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/HamsterProjekt/hamster-android) | how the repository is run: branch protection, pinned actions, token permissions, reviews | public; findings also in code scanning |
+| Dependabot | known vulnerabilities in dependencies, and update pull requests for them (Gradle and GitHub Actions) | [Dependabot alerts](https://github.com/HamsterProjekt/hamster-android/security/dependabot) (maintainers) |
+| Secret scanning, with push protection | credentials committed by mistake; pushes that contain one are refused | maintainers |
+| DCO | a `Signed-off-by:` line on every commit | each pull request |
+
+Every action in the workflows is pinned to a commit, and the workflows get a
+read-only token unless a job needs more.
+
+### Scan results, 7 December 2026
+
+SonarQube Cloud, whole code base:
+
+| Quality gate | Lines | Bugs | Vulnerabilities | Hotspots | Code smells | Coverage | Duplication |
+|---|---|---|---|---|---|---|---|
+| none yet² | 2,759 | 0 | 1 | 0 | 0 | not measured | 0.0 % |
+
+² SonarQube Cloud analyses this repository automatically, without the
+tests; it has no new-code period yet, so the gate has no result.
+
+Open findings of all scanners. Dependabot and secret scanning have none.
+
+| Scanner | Severity | Where | What |
+|---|---|---|---|
+| SonarQube Cloud | minor | `app/src/main/AndroidManifest.xml:18` | clear-text HTTP is allowed by default on older Android versions; the app's own addresses are all HTTPS, but it does not forbid HTTP |
+| CodeQL | medium | `.github/workflows/build.yml` | actions referenced by tag, not commit. Fixed: pinned |
+
+These are a snapshot; the badges and the linked pages are current.
 
 ## Licence
 
