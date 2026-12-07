@@ -1,0 +1,1011 @@
+{
+ "day": "2026-11-11",
+ "ref": "2026-11-11T14:00",
+ "dayStart": "05:30",
+ "parsed": [
+  {
+   "input": "09:00 - 10:30 coding@work, login bug, #backend #billable",
+   "fact": {
+    "activity": "coding",
+    "category": "work",
+    "description": "login bug",
+    "tags": [
+     "backend",
+     "billable"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:30"
+   },
+   "item": {
+    "activity": "coding",
+    "category": "work",
+    "description": "login bug",
+    "tags": [
+     "backend",
+     "billable"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:30"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "10:30 - 11:00 email@work",
+   "fact": {
+    "activity": "email",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T10:30",
+    "end": "2026-11-11T11:00"
+   },
+   "item": {
+    "activity": "email",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T10:30",
+    "end": "2026-11-11T11:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "11:00 meeting@work",
+   "fact": {
+    "activity": "meeting",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T11:00",
+    "end": null
+   },
+   "item": {
+    "activity": "meeting",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T11:00",
+    "end": null
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "11:00 meeting",
+   "fact": {
+    "activity": "meeting",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T11:00",
+    "end": null
+   },
+   "item": {
+    "activity": "meeting",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T11:00",
+    "end": null
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "9:15 - 9:45 standup@work",
+   "fact": {
+    "activity": "standup",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:15",
+    "end": "2026-11-11T09:45"
+   },
+   "item": {
+    "activity": "standup",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:15",
+    "end": "2026-11-11T09:45"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "9.15-9.45 standup@work",
+   "fact": {
+    "activity": "standup",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:15",
+    "end": "2026-11-11T09:45"
+   },
+   "item": {
+    "activity": "standup",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:15",
+    "end": "2026-11-11T09:45"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "0915 standup@work",
+   "fact": {
+    "activity": "standup",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:15",
+    "end": null
+   },
+   "item": {
+    "activity": "standup",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:15",
+    "end": null
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "0915-0945 standup@work",
+   "fact": {
+    "activity": "standup",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:15",
+    "end": "2026-11-11T09:45"
+   },
+   "item": {
+    "activity": "standup",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:15",
+    "end": "2026-11-11T09:45"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 30 run@sport",
+   "fact": {
+    "activity": "run",
+    "category": "sport",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T09:30"
+   },
+   "item": {
+    "activity": "run",
+    "category": "sport",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T09:30"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 - -- 5 km run@sport",
+   "fact": {
+    "activity": "5 km run",
+    "category": "sport",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": null
+   },
+   "item": {
+    "activity": "5 km run",
+    "category": "sport",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": null
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 5 km run@sport",
+   "fact": {
+    "activity": "km run",
+    "category": "sport",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T09:05"
+   },
+   "item": {
+    "activity": "km run",
+    "category": "sport",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T09:05"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "23:30 - 00:30 late@work",
+   "fact": {
+    "activity": "late",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T23:30",
+    "end": "2026-11-12T00:30"
+   },
+   "item": {
+    "activity": "late",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T23:30",
+    "end": "2026-11-12T00:30"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "00:30 - 01:00 night@work",
+   "fact": {
+    "activity": "night",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-12T00:30",
+    "end": "2026-11-12T01:00"
+   },
+   "item": {
+    "activity": "night",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-12T00:30",
+    "end": "2026-11-12T01:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "04:00 - 06:00 early@work",
+   "fact": {
+    "activity": "early",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-12T04:00",
+    "end": "2026-11-11T06:00"
+   },
+   "item": {
+    "activity": "early",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-12T04:00",
+    "end": "2026-11-11T06:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "2026-11-10 22:00 - 23:00 yesterday@work",
+   "fact": {
+    "activity": "yesterday",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-10T22:00",
+    "end": "2026-11-10T23:00"
+   },
+   "item": {
+    "activity": "yesterday",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-10T22:00",
+    "end": "2026-11-10T23:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "2026-11-10 22:00 - 2026-11-12 01:00 long@work",
+   "fact": {
+    "activity": "long",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-10T22:00",
+    "end": "2026-11-12T01:00"
+   },
+   "item": {
+    "activity": "long",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-10T22:00",
+    "end": "2026-11-12T01:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "2026-11-10 holiday@life",
+   "fact": {
+    "activity": "holiday",
+    "category": "life",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-10T05:30",
+    "end": "2026-11-11T05:30"
+   },
+   "item": {
+    "activity": "holiday",
+    "category": "life",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-10T05:30",
+    "end": "2026-11-11T05:30"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "2026-11-10 2026-11-12 trip@life",
+   "fact": {
+    "activity": "trip",
+    "category": "life",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-10T05:30",
+    "end": "2026-11-13T05:30"
+   },
+   "item": {
+    "activity": "trip",
+    "category": "life",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-10T05:30",
+    "end": "2026-11-13T05:30"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 - 10:00 a@b@c",
+   "fact": {
+    "activity": "a@b",
+    "category": "c",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "item": {
+    "activity": "a@b",
+    "category": "c",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 - 10:00 activity, description with #tag inside, #other",
+   "fact": {
+    "activity": "activity",
+    "category": "",
+    "description": "description with #tag inside",
+    "tags": [
+     "tag",
+     "other"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "item": {
+    "activity": "activity",
+    "category": "",
+    "description": "description with #tag inside",
+    "tags": [
+     "tag",
+     "other"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 - 10:00 activity, description, more, #t1 #t2",
+   "fact": {
+    "activity": "activity",
+    "category": "",
+    "description": "description, more",
+    "tags": [
+     "t1",
+     "t2"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "item": {
+    "activity": "activity",
+    "category": "",
+    "description": "description, more",
+    "tags": [
+     "t1",
+     "t2"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 - 10:00 activity,, #tag",
+   "fact": {
+    "activity": "activity",
+    "category": "",
+    "description": "",
+    "tags": [
+     "tag"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "item": {
+    "activity": "activity",
+    "category": "",
+    "description": "",
+    "tags": [
+     "tag"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 - 10:00 activity #nottag",
+   "fact": {
+    "activity": "activity #nottag",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "item": {
+    "activity": "activity #nottag",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 - 10:00 activity@cat,, notes, #a, #b",
+   "fact": {
+    "activity": "activity",
+    "category": "cat",
+    "description": "notes",
+    "tags": [
+     "a",
+     "b"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "item": {
+    "activity": "activity",
+    "category": "cat",
+    "description": "notes",
+    "tags": [
+     "a",
+     "b"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 - 10:00 Café@Ünïcode, beskrivelse æøå",
+   "fact": {
+    "activity": "Café",
+    "category": "Ünïcode",
+    "description": "beskrivelse æøå",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "item": {
+    "activity": "Café",
+    "category": "Ünïcode",
+    "description": "beskrivelse æøå",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 -15 relative",
+   "fact": {
+    "activity": "relative",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-12-07T21:24"
+   },
+   "item": null,
+   "checkItem": false,
+   "checkFact": false
+  },
+  {
+   "input": "-15 relative start",
+   "fact": {
+    "activity": "relative start",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-12-07T21:24",
+    "end": null
+   },
+   "item": null,
+   "checkItem": false,
+   "checkFact": false
+  },
+  {
+   "input": "10.00@cat",
+   "fact": {
+    "activity": "10.00",
+    "category": "cat",
+    "description": "",
+    "tags": [],
+    "start": null,
+    "end": null
+   },
+   "item": null,
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "10:00@cat",
+   "fact": {
+    "activity": "10:00",
+    "category": "cat",
+    "description": "",
+    "tags": [],
+    "start": null,
+    "end": null
+   },
+   "item": null,
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "just text",
+   "fact": {
+    "activity": "just text",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": null,
+    "end": null
+   },
+   "item": null,
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "2019-2025 range",
+   "fact": {
+    "activity": "range",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T20:19",
+    "end": "2026-11-11T20:25"
+   },
+   "item": {
+    "activity": "range",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T20:19",
+    "end": "2026-11-11T20:25"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "12:00 2019-12-05 is a date",
+   "fact": {
+    "activity": "is a date",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T12:00",
+    "end": "2019-12-06T05:30"
+   },
+   "item": {
+    "activity": "is a date",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T12:00",
+    "end": "2019-12-06T05:30"
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "  09:00   -   10:00    spaced@out  ,   desc  ",
+   "fact": {
+    "activity": "-   10:00    spaced",
+    "category": "out",
+    "description": "desc",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": null
+   },
+   "item": {
+    "activity": "-   10:00    spaced",
+    "category": "out",
+    "description": "desc",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": null
+   },
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:00 - 10:00",
+   "fact": {
+    "activity": "",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:00"
+   },
+   "item": null,
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "25:00 bad hour",
+   "fact": {
+    "activity": "25:00 bad hour",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": null,
+    "end": null
+   },
+   "item": null,
+   "checkItem": true,
+   "checkFact": true
+  },
+  {
+   "input": "09:60 bad minute",
+   "fact": {
+    "activity": "09:60 bad minute",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": null,
+    "end": null
+   },
+   "item": null,
+   "checkItem": true,
+   "checkFact": true
+  }
+ ],
+ "formatted": [
+  {
+   "fact": {
+    "activity": "coding",
+    "category": "work",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T10:30"
+   },
+   "day": "2026-11-11",
+   "lines": [
+    "- 09:00 - 10:30 coding@work"
+   ]
+  },
+  {
+   "fact": {
+    "activity": "meeting",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T11:00",
+    "end": null
+   },
+   "day": "2026-11-11",
+   "lines": [
+    "- 11:00 meeting"
+   ]
+  },
+  {
+   "fact": {
+    "activity": "12 monkeys",
+    "category": "film",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T20:00",
+    "end": null
+   },
+   "day": "2026-11-11",
+   "lines": [
+    "- 20:00 - -- 12 monkeys@film"
+   ]
+  },
+  {
+   "fact": {
+    "activity": "5 km run",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": null
+   },
+   "day": "2026-11-11",
+   "lines": [
+    "- 09:00 - -- 5 km run"
+   ]
+  },
+  {
+   "fact": {
+    "activity": "notes",
+    "category": "",
+    "description": "line one\nline two\n\nline four",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": "2026-11-11T09:30"
+   },
+   "day": "2026-11-11",
+   "lines": [
+    "- 09:00 - 09:30 notes",
+    "  line one",
+    "  line two",
+    "",
+    "  line four"
+   ]
+  },
+  {
+   "fact": {
+    "activity": "tagged",
+    "category": "",
+    "description": "see #ticket123",
+    "tags": [
+     "ticket123",
+     "billable"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": null
+   },
+   "day": "2026-11-11",
+   "lines": [
+    "- 09:00 tagged, see #ticket123, #billable"
+   ]
+  },
+  {
+   "fact": {
+    "activity": "night",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-12T01:00",
+    "end": "2026-11-12T02:00"
+   },
+   "day": "2026-11-11",
+   "lines": [
+    "- 01:00 - 02:00 night"
+   ]
+  },
+  {
+   "fact": {
+    "activity": "cross",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T23:00",
+    "end": "2026-11-12T06:00"
+   },
+   "day": "2026-11-11",
+   "lines": [
+    "- 23:00 - 2026-11-12 06:00 cross"
+   ]
+  },
+  {
+   "fact": {
+    "activity": "comma, inside",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": null
+   },
+   "day": "2026-11-11",
+   "lines": null
+  },
+  {
+   "fact": {
+    "activity": "bad tag",
+    "category": "",
+    "description": "",
+    "tags": [
+     "a#b"
+    ],
+    "start": "2026-11-11T09:00",
+    "end": null
+   },
+   "day": "2026-11-11",
+   "lines": null
+  },
+  {
+   "fact": {
+    "activity": "desc, with comma",
+    "category": "",
+    "description": "x",
+    "tags": [],
+    "start": "2026-11-11T09:00",
+    "end": null
+   },
+   "day": "2026-11-11",
+   "lines": null
+  },
+  {
+   "fact": {
+    "activity": "other day",
+    "category": "",
+    "description": "",
+    "tags": [],
+    "start": "2026-11-09T09:00",
+    "end": "2026-11-09T10:00"
+   },
+   "day": "2026-11-09",
+   "lines": [
+    "- 09:00 - 10:00 other day"
+   ]
+  }
+ ],
+ "months": [
+  {
+   "input": "# 2026-11\n\n## 2026-11-11\n\n- 09:00 - 10:30 coding@work, login bug, #backend #billable\n- 10:30 - 11:00 email@work\n- 11:00 meeting@work\n  A description that does not fit on the line (several lines,\n  or text the one-line syntax cannot express) goes here, indented.\n",
+   "facts": [
+    {
+     "activity": "coding",
+     "category": "work",
+     "description": "login bug",
+     "tags": [
+      "backend",
+      "billable"
+     ],
+     "start": "2026-11-11T09:00",
+     "end": "2026-11-11T10:30"
+    },
+    {
+     "activity": "email",
+     "category": "work",
+     "description": "",
+     "tags": [],
+     "start": "2026-11-11T10:30",
+     "end": "2026-11-11T11:00"
+    },
+    {
+     "activity": "meeting",
+     "category": "work",
+     "description": "A description that does not fit on the line (several lines,\nor text the one-line syntax cannot express) goes here, indented.",
+     "tags": [],
+     "start": "2026-11-11T11:00",
+     "end": null
+    }
+   ],
+   "output": "# 2026-11\n\n## 2026-11-11\n\n- 09:00 - 10:30 coding@work, login bug, #backend #billable\n- 10:30 - 11:00 email@work\n- 11:00 meeting@work\n  A description that does not fit on the line (several lines,\n  or text the one-line syntax cannot express) goes here, indented.\n"
+  },
+  {
+   "input": "Some notes before the days.\n\n\n## 2026-11-02\n\nFree text kept as is.\n- not a fact\n* 08:00 - 09:00 star@item\n\n- 09:00 - 10:00 gap@test\n  continued\n\n  after a blank line\n- 10:00 next\n\n## 2026-11-31\n\n## 2026-11-03\n",
+   "facts": [
+    {
+     "activity": "star",
+     "category": "item",
+     "description": "",
+     "tags": [],
+     "start": "2026-11-02T08:00",
+     "end": "2026-11-02T09:00"
+    },
+    {
+     "activity": "gap",
+     "category": "test",
+     "description": "continued\n\nafter a blank line",
+     "tags": [],
+     "start": "2026-11-02T09:00",
+     "end": "2026-11-02T10:00"
+    },
+    {
+     "activity": "next",
+     "category": "",
+     "description": "",
+     "tags": [],
+     "start": "2026-11-02T10:00",
+     "end": null
+    }
+   ],
+   "output": "Some notes before the days.\n\n## 2026-11-02\n\nFree text kept as is.\n- not a fact\n- 08:00 - 09:00 star@item\n\n- 09:00 - 10:00 gap@test\n  continued\n\n  after a blank line\n- 10:00 next\n\n## 2026-11-31\n"
+  },
+  {
+   "input": "# 2026-11\n",
+   "facts": [],
+   "output": null
+  },
+  {
+   "input": "",
+   "facts": [],
+   "output": null
+  },
+  {
+   "input": "## 2026-11-05   extra heading text\r\n\r\n- 09:00 - 10:00 crlf@file\r\n",
+   "facts": [
+    {
+     "activity": "crlf",
+     "category": "file",
+     "description": "",
+     "tags": [],
+     "start": "2026-11-05T09:00",
+     "end": "2026-11-05T10:00"
+    }
+   ],
+   "output": "# 2026-11\n\n## 2026-11-05   extra heading text\n\n- 09:00 - 10:00 crlf@file\n"
+  }
+ ],
+ "indexes": [
+  {
+   "input": "# Activities\n\n- an activity without category\n- ~~retired~~\n\n## work\n\n- coding\n- ~~retired activity~~\n- Coding\n\n## Work\n\n- email\n\n# Tags\n\n- backend\n- ~~old~~\n",
+   "output": "# Activities\n\n- an activity without category\n- ~~retired~~\n\n## work\n\n- coding\n- email\n- ~~retired activity~~\n\n# Tags\n\n- backend\n- ~~old~~\n"
+  },
+  {
+   "input": "",
+   "output": "# Activities\n\n# Tags\n"
+  },
+  {
+   "input": "# Activities\n\n## empty\n\n# Tags\n",
+   "output": "# Activities\n\n## empty\n\n# Tags\n"
+  }
+ ]
+}

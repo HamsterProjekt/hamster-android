@@ -1,0 +1,6 @@
+# Copy to oauth.properties (git-ignored) and fill in. See docs/cloud-setup.md.
+# Google Drive needs nothing here: it is registered by package name and signing SHA-1.
+dropbox.appKey=
+microsoft.clientId=
+# Base64 signature hash of the signing certificate, as registered in Microsoft Entra.
+microsoft.signatureHash=
