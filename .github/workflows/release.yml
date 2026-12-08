@@ -1,0 +1,76 @@
+# Builds, signs and publishes the release APK when a version tag (v0.1.0)
+# is pushed. The tag must match versionName in app/build.gradle.kts.
+#
+# Needs these repository secrets:
+#   RELEASE_KEYSTORE           the keystore, base64-encoded
+#   RELEASE_KEYSTORE_PASSWORD  its password
+#   RELEASE_KEY_ALIAS          the key's alias
+#   RELEASE_KEY_PASSWORD       the key's password (PKCS12: same as the store)
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  release:
+    name: Build, sign and publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # to create the GitHub release
+    steps:
+      - name: Prepare repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Check the tag against versionName
+        run: |
+          version=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Set up the JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c  # v6.4.1
+        with:
+          cache-disabled: true  # a release builds from scratch
+      - name: Install the Android SDK packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest
+      - name: Build the signed APK
+        env:
+          RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
+          HAMSTER_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          HAMSTER_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          HAMSTER_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          export HAMSTER_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          printf '%s' "$RELEASE_KEYSTORE" | base64 -d > "$HAMSTER_KEYSTORE_FILE"
+          ./gradlew assembleRelease
+          rm -f "$HAMSTER_KEYSTORE_FILE"
+      - name: Verify the signature
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$apk"
+          mkdir dist
+          cp "$apk" "dist/hamster-$VERSION.apk"
+          (cd dist && sha256sum "hamster-$VERSION.apk" > "hamster-$VERSION.apk.sha256")
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "HamsterProjekt for Android $VERSION" \
+            --generate-notes --verify-tag

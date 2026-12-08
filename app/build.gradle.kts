@@ -36,8 +36,23 @@ android {
         manifestPlaceholders["msalSignatureHash"] = "/" + msalSignatureHash.ifEmpty { "unconfigured" }
     }
 
+    // Release signing comes from the environment (the release workflow sets it
+    // from the repository's secrets). Without it the release APK is unsigned.
+    val releaseKeystore = System.getenv("HAMSTER_KEYSTORE_FILE")?.takeIf { it.isNotBlank() }
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("HAMSTER_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("HAMSTER_KEY_ALIAS")
+                keyPassword = System.getenv("HAMSTER_KEY_PASSWORD") ?: System.getenv("HAMSTER_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
