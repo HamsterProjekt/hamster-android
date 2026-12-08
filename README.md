@@ -74,6 +74,36 @@ Requirements: JDK 17 or later (with `javac`), the Android SDK (platform 37.2, bu
 
 The APK is in `app/build/outputs/apk/debug/`.
 
+## Releases
+
+Signed APKs are on the
+[releases page](https://github.com/HamsterProjekt/hamster-android/releases),
+each with its SHA-256. Check it before installing:
+
+    sha256sum -c hamster-0.1.0.apk.sha256
+
+To make a release, set `versionName` (and raise `versionCode`) in
+`app/build.gradle.kts`, merge, then tag and push:
+
+    git tag -s v0.1.0 -m "HamsterProjekt for Android 0.1.0"
+    git push origin v0.1.0
+
+`.github/workflows/release.yml` checks that the tag matches `versionName`,
+builds, signs with the release key from the repository secrets
+(`RELEASE_KEYSTORE`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`,
+`RELEASE_KEY_PASSWORD`), verifies the signature and publishes the release.
+
+To sign a release build locally, set the same values in the environment:
+
+    export HAMSTER_KEYSTORE_FILE=~/.android/hamsterprojekt-release.jks
+    export HAMSTER_KEY_ALIAS=hamsterprojekt
+    read -rs HAMSTER_KEYSTORE_PASSWORD; export HAMSTER_KEYSTORE_PASSWORD
+    ./gradlew assembleRelease
+
+Without `HAMSTER_KEYSTORE_FILE` the release APK is left unsigned.
+Keep a copy of the keystore and its password somewhere safe: an update must
+be signed with the same key, or Android will not install it over the old app.
+
 ## Same format as the desktop
 
 The Markdown format is ported from `src/hamster/storage/markdown.py` and
